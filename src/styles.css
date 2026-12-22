@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #12130f;
+  --color-surface: #1c1e18;
+  --color-elevated: #262920;
+  --color-ink: #f6f3ea;
+  --color-muted: #c9c4b6;
+  --color-faint: #8d897c;
+  --color-line: #34382e;
+  --color-accent: #d5e4c6;
+  --color-accent-ink: #182016;
+  --color-danger: #f0b4ac;
+  --font-sans: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-faint);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+.safe-pad {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: max(6.5rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+dialog.panel {
+  width: min(100%, 40rem);
+  max-height: 92dvh;
+  margin: auto 0 0;
+  margin-inline: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-line);
+  border-radius: 28px 28px 0 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+dialog.panel::backdrop {
+  background: color-mix(in oklab, #000 62%, transparent);
+}
+
+@media (min-width: 768px) {
+  dialog.panel {
+    margin: auto;
+    max-height: 84dvh;
+    border-radius: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.panel,
+  .motion-fade {
+    transition: none;
+  }
+}

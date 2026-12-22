@@ -1,0 +1,25 @@
+Desenvolva o QuickDrop, um aplicativo de captura rápida de informações pessoais.
+
+Implemente notas rápidas, links, imagens autorizadas, ideias, tarefas, categorias, favoritos, pesquisa e uma caixa de entrada para itens ainda não organizados.
+
+Permita transformar registros em tarefas ou exportá-los em Markdown para outros projetos.
+
+Utilize TypeScript, IndexedDB e PWA.
+
+Avalie a integração com o menu de compartilhamento do Android por interfaces oficialmente suportadas, mantendo um método manual alternativo.
+
+Priorize captura em poucos segundos e funcionamento offline.
+
+Não acesse automaticamente a área de transferência, arquivos ou notificações do dispositivo.
+
+Implemente deduplicação, backup e restauração.
+
+Teste entradas inválidas, arquivos grandes, compartilhamento quando suportado e persistência.
+
+Prepare integração futura com PG Memory por exportações autorizadas.
+
+Não utilize APIs pagas.
+
+Documente limitações e execute testes reais antes de aprovar o MVP.
+
+Comece agora.
