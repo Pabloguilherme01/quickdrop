@@ -1,9 +1,21 @@
 import { MAX_CATEGORY, MAX_NAME, MAX_TEXT, MAX_TITLE, MAX_URL } from "./types.ts";
 
-const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
-
 export function stripControl(value: string): string {
-  return value.replace(CONTROL, "");
+  let out = "";
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (
+      (code >= 0x00 && code <= 0x08) ||
+      code === 0x0b ||
+      code === 0x0c ||
+      (code >= 0x0e && code <= 0x1f) ||
+      code === 0x7f
+    ) {
+      continue;
+    }
+    out += value[i];
+  }
+  return out;
 }
 
 export function normalizeText(value: string): string {
