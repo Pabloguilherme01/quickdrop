@@ -1,5 +1,6 @@
 import { MAX_CATEGORY, MAX_NAME, MAX_TEXT, MAX_TITLE, MAX_URL } from "./types.ts";
 
+// eslint-disable-next-line no-control-regex -- remover caracteres de controle é o objetivo
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
 export function stripControl(value: string): string {
