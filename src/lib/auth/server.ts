@@ -162,6 +162,9 @@ const grokOAuthPlugin = authConfigured
         tokenUrl: grokTokenUrl,
         userInfoUrl: grokUserInfoUrl,
         scopes: ["openid", "profile", "email"],
+        // Better Auth 1.7 reads `profile.id` by default when there is no discovery;
+        // the broker's userinfo identifies the account by `sub`.
+        accountSubject: ({ profile }) => String(profile.sub ?? profile.id ?? ""),
         // `prompt: "login"` forces the broker to re-authenticate against the
         // upstream on every sign-in instead of silently reusing an existing
         // broker session. Combined with the broker sending Google

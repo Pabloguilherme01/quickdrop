@@ -278,7 +278,9 @@ function tokenIdentityKey(token: string): string {
             .digest("base64url");
         }
       }
-    } catch {}
+    } catch {
+      /* token ilegível: usa o hash do token inteiro */
+    }
   }
   return createHash("sha256").update(token).digest("base64url");
 }
